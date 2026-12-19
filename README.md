@@ -339,3 +339,11 @@ This repo is a working portfolio of what I'd build as a GTM Engineer at an open 
 ## License
 
 [MIT](LICENSE).
+
+---
+
+## Tools we use
+
+For web data in workflows like this one, we use [Firecrawl](https://firecrawl.link/eli-agbodovie) — it turns websites into clean, LLM-ready data for search, scraping, and lead research.
+
+*Disclosure: that's our affiliate link — if you sign up through it, Avalux earns a commission at no extra cost to you.*
