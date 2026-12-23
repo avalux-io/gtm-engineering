@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org)
-[![CI](https://github.com/avalux-io/gtm-engineering/actions/workflows/ci.yml/badge.svg)](https://github.com/avalux-io/gtm-engineering/actions/workflows/ci.yml)
+[![CI](https://github.com/elikem2021/gtm-engineering/actions/workflows/ci.yml/badge.svg)](https://github.com/elikem2021/gtm-engineering/actions/workflows/ci.yml)
 [![CycloneDX](https://img.shields.io/badge/SBOM-CycloneDX%201.5-orange.svg)](sbom.cyclonedx.json)
 [![n8n](https://img.shields.io/badge/n8n-workflows-EA4B71.svg)](n8n/)
 
@@ -128,7 +128,7 @@ Importable JSON workflow exports in [`n8n/`](n8n/) — open n8n, hit *Import fro
 ## Quick start
 
 ```bash
-git clone https://github.com/avalux-io/gtm-engineering.git
+git clone https://github.com/elikem2021/gtm-engineering.git
 cd gtm-engineering
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
