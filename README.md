@@ -51,7 +51,7 @@ Each folder under [`automations/`](automations/) is independently runnable. Drop
 
 ## Why I built this
 
-I've spent ten years in B2B sales, most recently selling compliance software to Quality, Food Safety, and Supply Chain leaders at SGS. The patterns are the same in every revenue org I've sat in: AEs lose 6 hours a week pulling QBRs together by hand, SDRs send the same first-touch email shape 80 times a week, marketing exports a CSV from the event platform and prays a few hot leads survive the routing, and the closed-lost list compounds quietly while no one watches it.
+I built these from working in B2B sales. The same patterns keep showing up: AEs lose 6 hours a week pulling QBRs together by hand, SDRs send the same first-touch email shape 80 times a week, marketing exports a CSV from the event platform and prays a few hot leads survive the routing, and the closed-lost list compounds quietly while no one watches it.
 
 A "GTM Engineer" doesn't fix that with a Zapier zap. It gets fixed with the same posture an SRE brings to infra: identify the loop, instrument it, ship a thin automation, measure, harden, repeat. This repo is what that looks like for nine of the highest-leverage loops in a revenue org — wired so each piece works alone or together, with the same config and provider abstraction underneath.
 
@@ -325,12 +325,7 @@ The current modules are the highest-leverage motions. Next on the list, in order
 
 ## About
 
-Built by **Eli Agbodovie** ([@elikem2021](https://github.com/elikem2021)) in Mississauga, Ontario.
-
-I've spent ten years in B2B sales, most recently selling food safety and compliance software at SGS. I build the tools I wanted as a rep. Happy to walk through any module on a call.
-
-- Email: elikemagbodovie@gmail.com
-- LinkedIn: [eli-agbodovie](https://www.linkedin.com/in/eli-agbodovie)
+Built by [@elikem2021](https://github.com/elikem2021).
 
 ## License
 
