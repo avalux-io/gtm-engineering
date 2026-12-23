@@ -325,7 +325,7 @@ The current modules are the highest-leverage motions. Next on the list, in order
 
 ## About
 
-Built by [@elikem2021](https://github.com/elikem2021).
+Built by [Eli Agbodovie](https://www.linkedin.com/in/eli-agbodovie).
 
 ## License
 
