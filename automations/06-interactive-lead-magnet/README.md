@@ -1,6 +1,6 @@
 # 06 — Interactive Lead Magnet (web app)
 
-> JD bullet: *Develop educational lead magnets, calculators, interactive tools, and other content to engage targeted micro-segments*
+> Develop educational lead magnets, calculators, interactive tools, and other content to engage targeted micro-segments
 
 A deployable FastAPI + plain-HTML app that ships **three** interactive tools behind one landing page:
 

@@ -1,6 +1,6 @@
 # 08 — AI Sales Decks (PPTX output)
 
-> JD bullet: *Generate AI-driven sales decks tailored to buyer role, industry, and deal stage, eliminating one-size-fits-all materials*
+> Generate AI-driven sales decks tailored to buyer role, industry, and deal stage, eliminating one-size-fits-all materials
 
 Takes a deal context (account name, industry, persona, deal stage, pain points, signals, competitor in seat) and produces an actual `.pptx` file — not just an outline. The deck is tuned to the buyer in the room: a CISO deck leads with risk reduction and regulatory tailwinds; a procurement deck leads with TCO math; an engineering deck leads with workflow friction and API ergonomics.
 

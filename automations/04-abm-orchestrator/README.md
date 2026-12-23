@@ -1,6 +1,6 @@
 # 04 — ABM Orchestrator
 
-> JD bullet: *Orchestrate ABM campaigns across channels with dynamic personalization and closed-loop measurement*
+> Orchestrate ABM campaigns across channels with dynamic personalization and closed-loop measurement
 
 Run an ABM campaign end-to-end: target list in → per-account personalized assets out → multi-channel sync → attribution rollup.
 

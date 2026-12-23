@@ -1,6 +1,6 @@
 # 05 — Forecasting Suite
 
-> JD bullet: *Enhance revenue forecasting with AI-assisted frameworks, automated performance tracking, and predictive analytics*
+> Enhance revenue forecasting with AI-assisted frameworks, automated performance tracking, and predictive analytics
 
 Three layers, each runnable on its own:
 

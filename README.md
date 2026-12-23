@@ -4,8 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org)
-[![CI](https://img.shields.io/badge/CI-passing-brightgreen.svg)](.github/workflows/ci.yml)
-[![FOSSA scan](https://img.shields.io/badge/FOSSA-license%20%2B%20vuln%20clean-blue.svg)](.fossa.yml)
+[![CI](https://github.com/avalux-io/gtm-engineering/actions/workflows/ci.yml/badge.svg)](https://github.com/avalux-io/gtm-engineering/actions/workflows/ci.yml)
 [![CycloneDX](https://img.shields.io/badge/SBOM-CycloneDX%201.5-orange.svg)](sbom.cyclonedx.json)
 [![n8n](https://img.shields.io/badge/n8n-workflows-EA4B71.svg)](n8n/)
 
@@ -13,7 +12,7 @@ Each automation maps to one revenue-org responsibility — event lead capture, A
 
 Underneath: a typed Python library (`gtm_engine`) with idempotent CRM clients for **HubSpot, Salesforce, Marketo, and Pardot**; an LLM provider abstraction across **OpenAI, Perplexity, and Gemini**; a battery of analytical **SQL queries** against a typical revenue warehouse; and **n8n workflows** that wire it all to webhooks, crons, Slack, and Drive.
 
-Built with deliberate restraint: dependencies are pinned and SBOM'd, every secret comes through one config layer, every external API has a retry policy and a dry-run mode. The kind of code that survives a security review and a Procurement questionnaire.
+Secrets come through one config layer, the HubSpot, Marketo, Pardot and LLM clients retry with backoff, and lead capture has a dry-run mode so you can try it without writing to HubSpot.
 
 ---
 
@@ -52,11 +51,11 @@ Each folder under [`automations/`](automations/) is independently runnable. Drop
 
 ## Why I built this
 
-I spend my days as a BDM selling regulatory and compliance SaaS into Quality, Food Safety, and Supply Chain leaders. The patterns are the same in every revenue org I've sat in: AEs lose 6 hours a week pulling QBRs together by hand, SDRs send the same first-touch email shape 80 times a week, marketing exports a CSV from the event platform and prays a few hot leads survive the routing, and the closed-lost list compounds quietly while no one watches it.
+I've spent ten years in B2B sales, most recently selling compliance software to Quality, Food Safety, and Supply Chain leaders at SGS. The patterns are the same in every revenue org I've sat in: AEs lose 6 hours a week pulling QBRs together by hand, SDRs send the same first-touch email shape 80 times a week, marketing exports a CSV from the event platform and prays a few hot leads survive the routing, and the closed-lost list compounds quietly while no one watches it.
 
 A "GTM Engineer" doesn't fix that with a Zapier zap. It gets fixed with the same posture an SRE brings to infra: identify the loop, instrument it, ship a thin automation, measure, harden, repeat. This repo is what that looks like for nine of the highest-leverage loops in a revenue org — wired so each piece works alone or together, with the same config and provider abstraction underneath.
 
-I built it around OSS compliance and SBOM-specific examples because that's the domain I find most interesting right now: the regulatory tailwinds (CRA, EO 14028, FDA premarket) make this an unusually clear bet over the next 36 months, and the buyer mix (Security + Legal + Engineering, all in the same room) makes the GTM problem genuinely hard.
+The sample data uses open source compliance as the example market. The scoring rules, prompts and triggers are meant to be swapped for your own.
 
 ## Repo layout
 
@@ -82,8 +81,7 @@ gtm-engineering/
 ├── scripts/                             Standalone library demo scripts
 ├── examples/                            Sample inputs and outputs
 ├── tests/                               Pure-logic pytest
-├── .github/workflows/                   CI + FOSSA license/vuln scan
-├── .fossa.yml                           FOSSA project config
+├── .github/workflows/                   Lint + tests
 ├── sbom.cyclonedx.json                  CycloneDX 1.5 SBOM
 └── pyproject.toml
 ```
@@ -116,7 +114,7 @@ Importable JSON workflow exports in [`n8n/`](n8n/) — open n8n, hit *Import fro
 
 ## SQL queries
 
-The JD called out "basic SQL/data querying" — [`sql/`](sql/) ships six queries against a typical revenue warehouse schema. Each carries a `-- USED BY:` line at the top pointing to the automation that runs it.
+[`sql/`](sql/) has six queries against a typical revenue warehouse schema. Each carries a `-- USED BY:` line at the top pointing to the automation that runs it.
 
 | Query | Purpose |
 |---|---|
@@ -163,7 +161,7 @@ python scripts/generate_battlecard.py --competitor "Black Duck" \
     --win-loss examples/win_loss.csv --out outputs/battlecard_blackduck.md
 ```
 
-Sample outputs from real runs are checked into [`examples/`](examples/) — start with [`output_qbr_northwind.md`](examples/output_qbr_northwind.md) and [`output_battlecard_blackduck.md`](examples/output_battlecard_blackduck.md) to see the shape.
+Sample outputs, built on made-up accounts, are checked into [`examples/`](examples/) — start with [`output_qbr_northwind.md`](examples/output_qbr_northwind.md) and [`output_battlecard_blackduck.md`](examples/output_battlecard_blackduck.md) to see the shape.
 
 ---
 
@@ -288,9 +286,9 @@ Design choices worth calling out:
 - **One config layer.** Every credential lives in `Settings`. Modules call `s.require(...)` up front so they fail with a clear error, not a 401 deep in an API call.
 - **Provider-agnostic LLM.** OpenAI is the default workhorse; Perplexity is preferred when sourced/cited answers matter (competitive briefs, account intel); Gemini for long-context summarization (QBR ingestion). Swapping providers is a one-line change at the call site.
 - **Idempotent CRM writes.** HubSpot upserts go through a search-then-patch flow so a re-run never duplicates contacts.
-- **Dry-run everywhere.** Every script that writes externally takes `--dry-run`. Default to safe.
-- **Retries with backoff.** `tenacity` on every external call. No bare `httpx.post` in the codebase.
-- **SBOM and FOSSA scan in CI.** Pinned deps, CycloneDX SBOM checked in, FOSSA Action runs on every push. The repo eats its own dogfood.
+- **Dry-run for lead capture.** `run_lead_capture.py --dry-run` skips the HubSpot writes.
+- **Retries with backoff.** `tenacity` on the HubSpot, Marketo, Pardot and LLM clients.
+- **Tests and lint in CI.** Ruff and pytest run on every push, on Python 3.10 to 3.12. A CycloneDX SBOM is checked in.
 
 ## Configuration
 
@@ -327,14 +325,12 @@ The current modules are the highest-leverage motions. Next on the list, in order
 
 ## About
 
-Built by **Elikem Agbodovie** ([@elikem2021](https://github.com/avalux-io)).
+Built by **Eli Agbodovie** ([@elikem2021](https://github.com/elikem2021)) in Mississauga, Ontario.
 
-I'm a B2B SaaS Business Development Manager based in Mississauga, Ontario, currently selling regulatory & compliance software (SGS DigiComply, FOODAKAI) into Quality, Food Safety, and Supply Chain leaders. On the side I run [Avalux](https://avalux.io), a B2B AI agency where I build voice/chat agents and revenue automation for HVAC, legal, healthcare, real-estate, and SaaS clients.
-
-This repo is a working portfolio of what I'd build as a GTM Engineer at an open source compliance / SBOM platform. Happy to walk through any module on a call.
+I've spent ten years in B2B sales, most recently selling food safety and compliance software at SGS. I build the tools I wanted as a rep. Happy to walk through any module on a call.
 
 - Email: elikemagbodovie@gmail.com
-- GitHub: [@elikem2021](https://github.com/avalux-io)
+- LinkedIn: [eli-agbodovie](https://www.linkedin.com/in/eli-agbodovie)
 
 ## License
 
@@ -342,8 +338,8 @@ This repo is a working portfolio of what I'd build as a GTM Engineer at an open 
 
 ---
 
-## Tools we use
+## Tools I use
 
-For web data in workflows like this one, we use [Firecrawl](https://firecrawl.link/eli-agbodovie) — it turns websites into clean, LLM-ready data for search, scraping, and lead research.
+For web data in workflows like this one, I use [Firecrawl](https://firecrawl.link/eli-agbodovie) — it turns websites into clean, LLM-ready data for search, scraping, and lead research.
 
-*Disclosure: that's our affiliate link — if you sign up through it, Avalux earns a commission at no extra cost to you.*
+*Disclosure: that's an affiliate link. If you sign up through it, I may earn a commission at no extra cost to you.*

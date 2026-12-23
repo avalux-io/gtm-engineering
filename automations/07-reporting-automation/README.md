@@ -1,6 +1,6 @@
 # 07 — Reporting Automation (QBR + competitive + weekly business review)
 
-> JD bullet: *Automate QBR decks, competitive briefs, and reporting from product usage, revenue, and account health signals*
+> Automate QBR decks, competitive briefs, and reporting from product usage, revenue, and account health signals
 
 Three scripts feeding off the same warehouse + CRM data, each producing a different deliverable.
 

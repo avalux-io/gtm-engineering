@@ -1,6 +1,6 @@
 # 02 — Event Automation (pre + post + content distribution)
 
-> JD bullet: *Automate pre- and post-event workflows for marketing campaigns, lead capture, and content distribution*
+> Automate pre- and post-event workflows for marketing campaigns, lead capture, and content distribution
 
 Three runnable scripts, one per phase. They share data through CSV files and a HubSpot sync.
 

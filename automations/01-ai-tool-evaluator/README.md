@@ -1,6 +1,6 @@
 # 01 — AI Tool Evaluator
 
-> JD bullet: *Evaluate and implement emerging AI tools to drive measurable GTM efficiency and effectiveness*
+> Evaluate and implement emerging AI tools to drive measurable GTM efficiency and effectiveness
 
 A reproducible benchmark harness for AI tools across GTM tasks. Drop in any LLM (OpenAI, Perplexity, Gemini, or anything OpenAI-compatible), define the tasks once, and get a comparison matrix with per-task cost, latency, and a rubric-graded quality score.
 

@@ -1,6 +1,6 @@
 # 03 — Knowledge Discovery
 
-> JD bullet: *Enable intuitive knowledge discovery with intelligent, searchable internal systems for Sales and Customer Success teams*
+> Enable intuitive knowledge discovery with intelligent, searchable internal systems for Sales and Customer Success teams
 
 Two interfaces over the same TF-IDF + LLM knowledge base: a FastAPI HTTP server and a Slack slash-command handler. Drop a folder of markdown (battlecards, RFP responses, playbooks, call transcripts) and the team can search it from the tools they already live in.
 

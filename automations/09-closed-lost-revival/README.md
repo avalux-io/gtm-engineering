@@ -1,6 +1,6 @@
 # 09 — Closed-Lost Revival
 
-> JD bullet: *Launch AI-driven re-engagement campaigns to revive closed-lost opportunities*
+> Launch AI-driven re-engagement campaigns to revive closed-lost opportunities
 
 Continuously watches closed-lost accounts for high-signal trigger events, then drafts a re-engagement email that **acknowledges the original lost reason** and ties the new outreach to the specific trigger.
 
